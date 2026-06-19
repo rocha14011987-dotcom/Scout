@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Test</title></head>
+<body style="background:#000;color:#0f0;font-family:monospace;padding:20px">
+<h2>Scout API Test</h2>
+<input id="k" type="text" placeholder="sk-ant-..." style="width:100%;padding:10px;margin:10px 0;background:#111;color:#0f0;border:1px solid #0f0;font-size:14px;"><br>
+<button onclick="test()" style="padding:10px 20px;background:#00ff87;color:#000;border:none;font-size:16px;cursor:pointer">TESTAR</button>
+<div id="out" style="margin-top:20px;font-size:13px;line-height:1.8"></div>
+<script>
+function test() {
+  var k = document.getElementById('k').value.trim();
+  var out = document.getElementById('out');
+  out.innerHTML = 'Verificando...';
+  if (!k) { out.innerHTML = '❌ Digite a chave'; return; }
+  if (!k.startsWith('sk-ant-')) { out.innerHTML = '❌ Deve começar com sk-ant-'; return; }
+  out.innerHTML = '✅ Formato OK. Salvando...<br>';
+  localStorage.setItem('scout_key', k);
+  out.innerHTML += '✅ Salvo no localStorage<br>';
+  out.innerHTML += '✅ Chave: ' + k.substring(0,20) + '...<br>';
+  out.innerHTML += '<br><strong style="color:#00ff87">FUNCIONOU! Agora vai para o app principal.</strong>';
+}
+var saved = localStorage.getItem('scout_key');
+if (saved) document.getElementById('out').innerHTML = 'Chave salva: ' + saved.substring(0,20) + '...';
+</script>
+</body></html>

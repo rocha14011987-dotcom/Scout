@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scout - Teste</title>
+<style>
+body{background:#080c10;color:#e4edf8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;}
+.box{background:#0d1520;border:1px solid rgba(0,255,135,.2);border-radius:12px;padding:30px;width:90%;max-width:360px;text-align:center;}
+h2{color:#00FF87;margin-bottom:20px;}
+input{width:100%;padding:12px;background:#131d2c;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#e4edf8;font-size:14px;box-sizing:border-box;margin-bottom:12px;}
+button{width:100%;padding:14px;background:#00FF87;color:#000;border:none;border-radius:8px;font-size:18px;font-weight:700;cursor:pointer;}
+#msg{margin-top:12px;font-size:13px;min-height:20px;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>⚽ SCOUT FUTEBOL</h2>
+  <p style="color:#5d6f88;margin-bottom:20px;font-size:13px">Cole sua chave API da Anthropic</p>
+  <input type="password" id="apiKey" placeholder="sk-ant-api03-...">
+  <button onclick="salvar()">SALVAR E ENTRAR</button>
+  <div id="msg"></div>
+</div>
+<script>
+// Check if already has key
+var saved = localStorage.getItem('scout_key');
+if (saved) {
+  document.getElementById('msg').innerHTML = '<span style="color:#00FF87">✅ Chave salva: ' + saved.substring(0,20) + '...</span>';
+  document.getElementById('apiKey').value = saved;
+}
+
+function salvar() {
+  var val = document.getElementById('apiKey').value.trim();
+  var msg = document.getElementById('msg');
+  
+  if (!val) { msg.innerHTML = '<span style="color:#ff4757">❌ Digite sua chave!</span>'; return; }
+  if (!val.startsWith('sk-ant-')) { msg.innerHTML = '<span style="color:#ff4757">❌ Chave invalida! Deve comecar com sk-ant-</span>'; return; }
+  
+  localStorage.setItem('scout_key', val);
+  msg.innerHTML = '<span style="color:#00FF87">✅ Chave salva! Redirecionando...</span>';
+  
+  setTimeout(function() {
+    window.location.href = 'app.html';
+  }, 1500);
+}
+</script>
+</body>
+</html>
